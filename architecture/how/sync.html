@@ -1,0 +1,630 @@
+<!DOCTYPE HTML>
+<html lang="en" class="sidebar-visible no-js light">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>How Sync Works - Guide to Nearcore Development</title>
+        <!-- Custom HTML head -->
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff" />
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+        <link rel="stylesheet" href="../../css/print.css" media="print">
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../../highlight.css">
+        <link rel="stylesheet" href="../../tomorrow-night.css">
+        <link rel="stylesheet" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+    </head>
+    <body>
+        <!-- Provide site root to javascript -->
+        <script type="text/javascript">
+            var path_to_root = "../../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script type="text/javascript">
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script type="text/javascript">
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('no-js')
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add('js');
+        </script>
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script type="text/javascript">
+            var html = document.querySelector('html');
+            var sidebar = 'hidden';
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            }
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="../../index.html">Introduction</a></li><li class="chapter-item expanded affix "><li class="part-title">Protocol Specification</li><li class="chapter-item expanded "><a href="../../DataStructures/index.html"><strong aria-hidden="true">1.</strong> Data Structures</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../DataStructures/AccessKey.html"><strong aria-hidden="true">1.1.</strong> Access Keys</a></li><li class="chapter-item expanded "><a href="../../DataStructures/Account.html"><strong aria-hidden="true">1.2.</strong> Accounts</a></li><li class="chapter-item expanded "><a href="../../DataStructures/Block.html"><strong aria-hidden="true">1.3.</strong> Block and Block Header</a></li><li class="chapter-item expanded "><a href="../../DataStructures/DataTypes.html"><strong aria-hidden="true">1.4.</strong> Data Types</a></li><li class="chapter-item expanded "><a href="../../DataStructures/MerkleProof.html"><strong aria-hidden="true">1.5.</strong> Merkle Proofs</a></li><li class="chapter-item expanded "><a href="../../DataStructures/Transaction.html"><strong aria-hidden="true">1.6.</strong> Transaction</a></li></ol></li><li class="chapter-item expanded "><a href="../../ChainSpec/index.html"><strong aria-hidden="true">2.</strong> Chain Specification</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../ChainSpec/BlockProcessing.html"><strong aria-hidden="true">2.1.</strong> Block Processing</a></li><li class="chapter-item expanded "><a href="../../ChainSpec/Consensus.html"><strong aria-hidden="true">2.2.</strong> Consensus</a></li><li class="chapter-item expanded "><a href="../../ChainSpec/LightClient.html"><strong aria-hidden="true">2.3.</strong> Light Client</a></li><li class="chapter-item expanded "><a href="../../ChainSpec/SelectingBlockProducers.html"><strong aria-hidden="true">2.4.</strong> Selecting Chunk and Block Producers</a></li><li class="chapter-item expanded "><a href="../../ChainSpec/Transactions.html"><strong aria-hidden="true">2.5.</strong> Transactions in the Blockchain Layer</a></li><li class="chapter-item expanded "><a href="../../ChainSpec/Upgradability.html"><strong aria-hidden="true">2.6.</strong> Upgradability</a></li><li class="chapter-item expanded "><a href="../../ChainSpec/EpochAndStaking/index.html"><strong aria-hidden="true">2.7.</strong> Epochs and Staking</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../ChainSpec/EpochAndStaking/Epoch.html"><strong aria-hidden="true">2.7.1.</strong> Epoch</a></li><li class="chapter-item expanded "><a href="../../ChainSpec/EpochAndStaking/EpochManager.html"><strong aria-hidden="true">2.7.2.</strong> EpochManager</a></li><li class="chapter-item expanded "><a href="../../ChainSpec/EpochAndStaking/Staking.html"><strong aria-hidden="true">2.7.3.</strong> Staking and slashing</a></li></ol></li></ol></li><li class="chapter-item expanded "><a href="../../NetworkSpec/NetworkSpec.html"><strong aria-hidden="true">3.</strong> Network Specification</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../NetworkSpec/Messages.html"><strong aria-hidden="true">3.1.</strong> Messages</a></li><li class="chapter-item expanded "><a href="../../NetworkSpec/RoutingTableExchangeAlgorithm.html"><strong aria-hidden="true">3.2.</strong> Routing Table Exchange Algorithm</a></li></ol></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/index.html"><strong aria-hidden="true">4.</strong> Runtime Specification</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../RuntimeSpec/AccountStorage.html"><strong aria-hidden="true">4.1.</strong> Account Receipt Storage</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Actions.html"><strong aria-hidden="true">4.2.</strong> Actions</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/ApplyingChunk.html"><strong aria-hidden="true">4.3.</strong> Applying chunk</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Components/Components.html"><strong aria-hidden="true">4.4.</strong> Components</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../RuntimeSpec/Components/RuntimeCrate.html"><strong aria-hidden="true">4.4.1.</strong> Runtime Crate</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Components/BindingsSpec/BindingsSpec.html"><strong aria-hidden="true">4.4.2.</strong> Bindings Specification</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../RuntimeSpec/Components/BindingsSpec/ContextAPI.html"><strong aria-hidden="true">4.4.2.1.</strong> Context API</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Components/BindingsSpec/EconomicsAPI.html"><strong aria-hidden="true">4.4.2.2.</strong> Economics API</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Components/BindingsSpec/MathAPI.html"><strong aria-hidden="true">4.4.2.3.</strong> Math API</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Components/BindingsSpec/MiscellaneousAPI.html"><strong aria-hidden="true">4.4.2.4.</strong> Miscellaneous API</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Components/BindingsSpec/PromisesAPI.html"><strong aria-hidden="true">4.4.2.5.</strong> Promises API</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Components/BindingsSpec/RegistersAPI.html"><strong aria-hidden="true">4.4.2.6.</strong> Registers API</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Components/BindingsSpec/TrieAPI.html"><strong aria-hidden="true">4.4.2.7.</strong> Trie API</a></li></ol></li></ol></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Fees/Fees.html"><strong aria-hidden="true">4.5.</strong> Fees</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/FunctionCall.html"><strong aria-hidden="true">4.6.</strong> Function Call</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Preparation.html"><strong aria-hidden="true">4.7.</strong> Contract Preparation</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Receipts.html"><strong aria-hidden="true">4.8.</strong> Receipts</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Refunds.html"><strong aria-hidden="true">4.9.</strong> Refunds</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Runtime.html"><strong aria-hidden="true">4.10.</strong> Runtime</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Transactions.html"><strong aria-hidden="true">4.11.</strong> Transactions</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Scenarios/Scenarios.html"><strong aria-hidden="true">4.12.</strong> Scenarios</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../RuntimeSpec/Scenarios/FinancialTransaction.html"><strong aria-hidden="true">4.12.1.</strong> Financial Transaction</a></li><li class="chapter-item expanded "><a href="../../RuntimeSpec/Scenarios/CrossContractCall.html"><strong aria-hidden="true">4.12.2.</strong> Cross-ContractCall</a></li></ol></li></ol></li><li class="chapter-item expanded "><a href="../../Economics/Economics.html"><strong aria-hidden="true">5.</strong> Economics</a></li><li class="chapter-item expanded "><a href="../../GenesisConfig/GenesisConfig.html"><strong aria-hidden="true">6.</strong> GenesisConfig</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../GenesisConfig/ExtCostsConfig.html"><strong aria-hidden="true">6.1.</strong> ExtCostsConfig</a></li><li class="chapter-item expanded "><a href="../../GenesisConfig/VMConfig.html"><strong aria-hidden="true">6.2.</strong> VMConfig</a></li><li class="chapter-item expanded "><a href="../../GenesisConfig/StateRecord.html"><strong aria-hidden="true">6.3.</strong> StateRecord</a></li><li class="chapter-item expanded "><a href="../../GenesisConfig/RuntimeConfig.html"><strong aria-hidden="true">6.4.</strong> RuntimeConfig</a></li><li class="chapter-item expanded "><a href="../../GenesisConfig/RuntimeFeeConfig.html"><strong aria-hidden="true">6.5.</strong> RuntimeFeeConfig</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../GenesisConfig/RuntimeFeeConfig/AccessKeyCreationConfig.html"><strong aria-hidden="true">6.5.1.</strong> AccessKeyCreationConfig</a></li><li class="chapter-item expanded "><a href="../../GenesisConfig/RuntimeFeeConfig/ActionCreationConfig.html"><strong aria-hidden="true">6.5.2.</strong> ActionCreationConfig</a></li><li class="chapter-item expanded "><a href="../../GenesisConfig/RuntimeFeeConfig/DataReceiptCreationConfig.html"><strong aria-hidden="true">6.5.3.</strong> DataReceiptCreationConfig</a></li><li class="chapter-item expanded "><a href="../../GenesisConfig/RuntimeFeeConfig/Fee.html"><strong aria-hidden="true">6.5.4.</strong> Fee</a></li><li class="chapter-item expanded "><a href="../../GenesisConfig/RuntimeFeeConfig/Fraction.html"><strong aria-hidden="true">6.5.5.</strong> Fraction</a></li><li class="chapter-item expanded "><a href="../../GenesisConfig/RuntimeFeeConfig/StorageUsageConfig.html"><strong aria-hidden="true">6.5.6.</strong> StorageUsageConfig</a></li></ol></li></ol></li><li class="chapter-item expanded "><li class="part-title">Architecture</li><li class="chapter-item expanded "><a href="../../architecture/index.html"><strong aria-hidden="true">7.</strong> Overview</a></li><li class="chapter-item expanded "><a href="../../architecture/how/index.html"><strong aria-hidden="true">8.</strong> How neard works</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../architecture/how/sync.html" class="active"><strong aria-hidden="true">8.1.</strong> How Sync Works</a></li><li class="chapter-item expanded "><a href="../../architecture/how/gc.html"><strong aria-hidden="true">8.2.</strong> Garbage Collection</a></li><li class="chapter-item expanded "><a href="../../architecture/how/epoch.html"><strong aria-hidden="true">8.3.</strong> How Epoch Works</a></li><li class="chapter-item expanded "><a href="../../architecture/how/tx_routing.html"><strong aria-hidden="true">8.4.</strong> Transaction Routing</a></li><li class="chapter-item expanded "><a href="../../architecture/how/tx_receipts.html"><strong aria-hidden="true">8.5.</strong> Transactions And Receipts</a></li><li class="chapter-item expanded "><a href="../../architecture/how/cross-shard.html"><strong aria-hidden="true">8.6.</strong> Cross shard transactions - deep dive</a></li><li class="chapter-item expanded "><a href="../../architecture/how/gas.html"><strong aria-hidden="true">8.7.</strong> Gas</a></li><li class="chapter-item expanded "><a href="../../architecture/how/receipt-congestion.html"><strong aria-hidden="true">8.8.</strong> Receipt Congestion</a></li><li class="chapter-item expanded "><a href="../../architecture/how/meta-tx.html"><strong aria-hidden="true">8.9.</strong> Meta transactions</a></li><li class="chapter-item expanded "><a href="../../architecture/how/serialization.html"><strong aria-hidden="true">8.10.</strong> Serialization: Borsh, Json, ProtoBuf</a></li><li class="chapter-item expanded "><a href="../../architecture/how/proofs.html"><strong aria-hidden="true">8.11.</strong> Proofs</a></li><li class="chapter-item expanded "><a href="../../architecture/how/resharding_v2.html"><strong aria-hidden="true">8.12.</strong> Resharding V2</a></li><li class="chapter-item expanded "><a href="../../architecture/how/optimistic_block.html"><strong aria-hidden="true">8.13.</strong> Optimistic block</a></li></ol></li><li class="chapter-item expanded "><a href="../../architecture/next/index.html"><strong aria-hidden="true">9.</strong> How neard will work</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../architecture/next/catchup_and_state_sync.html"><strong aria-hidden="true">9.1.</strong> Catchup and state sync improvements</a></li><li class="chapter-item expanded "><a href="../../architecture/next/malicious_chunk_producer_and_phase2.html"><strong aria-hidden="true">9.2.</strong> Malicious producers and phase 2</a></li></ol></li><li class="chapter-item expanded "><a href="../../architecture/storage.html"><strong aria-hidden="true">10.</strong> Storage</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../architecture/storage/flow.html"><strong aria-hidden="true">10.1.</strong> Storage Request Flow</a></li><li class="chapter-item expanded "><a href="../../architecture/storage/trie_storage.html"><strong aria-hidden="true">10.2.</strong> Trie Storage</a></li><li class="chapter-item expanded "><a href="../../architecture/storage/database.html"><strong aria-hidden="true">10.3.</strong> Database Format</a></li><li class="chapter-item expanded "><a href="../../architecture/storage/flat_storage.html"><strong aria-hidden="true">10.4.</strong> Flat Storage</a></li></ol></li><li class="chapter-item expanded "><a href="../../architecture/network.html"><strong aria-hidden="true">11.</strong> Network</a></li><li class="chapter-item expanded "><a href="../../architecture/gas/index.html"><strong aria-hidden="true">12.</strong> Gas Cost Parameters</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../architecture/gas/parameter_definition.html"><strong aria-hidden="true">12.1.</strong> Parameter Definitions</a></li><li class="chapter-item expanded "><a href="../../architecture/gas/gas_profile.html"><strong aria-hidden="true">12.2.</strong> Gas Profile</a></li><li class="chapter-item expanded "><a href="../../architecture/gas/estimator.html"><strong aria-hidden="true">12.3.</strong> Runtime Parameter Estimator</a></li></ol></li><li class="chapter-item expanded "><li class="part-title">Practices</li><li class="chapter-item expanded "><a href="../../practices/index.html"><strong aria-hidden="true">13.</strong> Overview</a></li><li class="chapter-item expanded "><a href="../../practices/rust.html"><strong aria-hidden="true">14.</strong> Rust 🦀</a></li><li class="chapter-item expanded "><a href="../../practices/workflows/index.html"><strong aria-hidden="true">15.</strong> Workflows</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../practices/workflows/run_a_node.html"><strong aria-hidden="true">15.1.</strong> Run a Node</a></li><li class="chapter-item expanded "><a href="../../practices/workflows/deploy_a_contract.html"><strong aria-hidden="true">15.2.</strong> Deploy a Contract</a></li><li class="chapter-item expanded "><a href="../../practices/workflows/gas_estimations.html"><strong aria-hidden="true">15.3.</strong> Run Gas Estimations</a></li><li class="chapter-item expanded "><a href="../../practices/workflows/localnet_on_many_machines.html"><strong aria-hidden="true">15.4.</strong> Localnet on many machines</a></li><li class="chapter-item expanded "><a href="../../practices/workflows/io_trace.html"><strong aria-hidden="true">15.5.</strong> IO tracing</a></li><li class="chapter-item expanded "><a href="../../practices/workflows/profiling.html"><strong aria-hidden="true">15.6.</strong> Profiling</a></li><li class="chapter-item expanded "><a href="../../practices/workflows/benchmarks.html"><strong aria-hidden="true">15.7.</strong> Benchmarks</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../practices/workflows/benchmarking_synthetic_workloads.html"><strong aria-hidden="true">15.7.1.</strong> Synthetic Workloads</a></li><li class="chapter-item expanded "><a href="../../practices/workflows/benchmarking_chunk_application_on_native_transfers.html"><strong aria-hidden="true">15.7.2.</strong> Native Transfer Chunk Application</a></li></ol></li><li class="chapter-item expanded "><a href="../../practices/workflows/otel_traces.html"><strong aria-hidden="true">15.8.</strong> Working with OpenTelemetry Traces</a></li><li class="chapter-item expanded "><a href="../../practices/workflows/futex_contention.html"><strong aria-hidden="true">15.9.</strong> Futex contention</a></li></ol></li><li class="chapter-item expanded "><a href="../../practices/style.html"><strong aria-hidden="true">16.</strong> Code Style</a></li><li class="chapter-item expanded "><a href="../../practices/docs.html"><strong aria-hidden="true">17.</strong> Documentation</a></li><li class="chapter-item expanded "><a href="../../practices/tracking_issues.html"><strong aria-hidden="true">18.</strong> Tracking Issues</a></li><li class="chapter-item expanded "><a href="../../practices/security_vulnerabilities.html"><strong aria-hidden="true">19.</strong> Security Vulnerabilities</a></li><li class="chapter-item expanded "><a href="../../practices/fast_builds.html"><strong aria-hidden="true">20.</strong> Fast Builds</a></li><li class="chapter-item expanded "><a href="../../practices/dependencies.html"><strong aria-hidden="true">21.</strong> Dependencies</a></li><li class="chapter-item expanded "><a href="../../practices/testing/index.html"><strong aria-hidden="true">22.</strong> Testing</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../practices/testing/python_tests.html"><strong aria-hidden="true">22.1.</strong> Python Tests</a></li><li class="chapter-item expanded "><a href="../../practices/testing/test_utils.html"><strong aria-hidden="true">22.2.</strong> Testing Utils</a></li><li class="chapter-item expanded "><a href="../../practices/testing/coverage.html"><strong aria-hidden="true">22.3.</strong> Test Coverage</a></li></ol></li><li class="chapter-item expanded "><a href="../../practices/protocol_upgrade.html"><strong aria-hidden="true">23.</strong> Protocol Upgrade</a></li><li class="chapter-item expanded affix "><li class="part-title">Advanced configuration</li><li class="chapter-item expanded "><a href="../../advanced_configuration/networking.html"><strong aria-hidden="true">24.</strong> Networking</a></li><li class="chapter-item expanded affix "><li class="part-title">Custom test networks</li><li class="chapter-item expanded "><a href="../../../pytest/tests/mocknet/docs/forknet_scenario.html"><strong aria-hidden="true">25.</strong> Forknet scenarios</a></li><li class="chapter-item expanded "><a href="../../../pytest/tests/mocknet/docs/mirror.html"><strong aria-hidden="true">26.</strong> Mirror tool</a></li><li class="chapter-item expanded affix "><li class="part-title">Misc</li><li class="chapter-item expanded "><a href="../../misc/index.html"><strong aria-hidden="true">27.</strong> Overview</a></li><li class="chapter-item expanded "><a href="../../misc/state_sync_dump.html"><strong aria-hidden="true">28.</strong> State Sync Dump</a></li><li class="chapter-item expanded "><a href="../../misc/archival_data_recovery.html"><strong aria-hidden="true">29.</strong> Archival node - recovery of missing data</a></li><li class="chapter-item expanded "><a href="../../grafana-mcp-setup.html"><strong aria-hidden="true">30.</strong> Grafana MCP Setup for Claude Code</a></li><li class="chapter-item expanded "><a href="../../zulip-mcp-setup.html"><strong aria-hidden="true">31.</strong> Zulip MCP Setup for Claude Code</a></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle"></div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky bordered">
+                    <div class="left-buttons">
+                        <button id="sidebar-toggle" class="icon-button" type="button" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light (default)</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Guide to Nearcore Development</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/near/nearcore/tree/master/docs" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/near/nearcore/edit/master/docs/./architecture/how/sync.md" title="Suggest an edit" aria-label="Suggest an edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script type="text/javascript">
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="how-sync-works"><a class="header" href="#how-sync-works">How Sync Works</a></h1>
+<h2 id="basics"><a class="header" href="#basics">Basics</a></h2>
+<p>While sync and catchup sound similar, they describe two completely different
+things.</p>
+<p><strong>Sync</strong> is used when your node falls behind other nodes in the network (for
+example because it was down for some time or it took longer to process some
+blocks).</p>
+<p><strong>Catchup</strong> is used when you want (or have to) start caring about (a.k.a.
+tracking) additional shards in future epochs.</p>
+<p><strong>Tracking shards:</strong> our system has multiple shards. Validators must validate
+chunks from all shards, but other nodes may track only a subset. Shard tracking
+changes across epochs as the protocol rebalances assignments, making catchup a
+regular part of normal operation.</p>
+<h2 id="sync"><a class="header" href="#sync">Sync</a></h2>
+<p>If your node is behind the head, it starts the sync process. This runs
+periodically in the client actor — if the node is behind by more than
+<code>sync_height_threshold</code> (default 1) blocks, sync is enabled.</p>
+<p>The sync handler classifies the node into one of two categories based on how
+far behind it is, and routes it through the appropriate path.</p>
+<h3 id="picking-the-target-height"><a class="header" href="#picking-the-target-height">Picking the target height</a></h3>
+<p>The height to sync to comes from a peer, and a peer's claim is acted on only
+once its approvals verify against a known epoch's validators (&gt;2/3 stake).
+That check is a pass over about 100 signatures, so the node pays for it only
+when the claim could change the decision:</p>
+<ul>
+<li>A claim at or below <code>head + sync_height_threshold</code> is ignored: it cannot
+start sync. While already syncing the bar is the head itself.</li>
+<li>A block the node requested proves nothing new. It was requested to reach a
+height already proved, and block processing checks its approvals anyway.</li>
+<li>Each distinct header is checked once, whether it passes or fails, however
+many peers relay it.</li>
+</ul>
+<p>A peer with no proved height reads as level with our head, so it stays a
+candidate to download from but never sets the target. Once the head has not
+advanced for about one epoch, the node falls back to the unvalidated claimed
+heights, because the validator sets it knows no longer cover the tip. The
+target is then the lower median of those heights. If some peers advertise
+above the height that starts sync, only those count. Of the peers that count,
+those that failed recently are left out, unless all of them failed. During
+block sync the node's own header head can also set the target, since header
+sync has already validated it.</p>
+<p>The target height selects the sync phase and download targets. Only an epoch
+sync proof can cause a data reset.</p>
+<h3 id="choosing-a-peer-to-ask"><a class="header" href="#choosing-a-peer-to-ask">Choosing a peer to ask</a></h3>
+<p>Candidates are connected peers whose advertised head is above ours and is not a
+known invalid block. <code>PeerSelector</code> picks a random suitable candidate that
+advertises at least the lower median of the suitable candidates' heights minus
+<code>PEER_HEIGHT_WINDOW</code>. The median moves only when more than half of the
+candidates advertise above it, so a few peers that claim a very high height
+cannot push the other peers out. It skips peers that failed in the last
+<code>PEER_FAILURE_COOLDOWN_SECONDS</code>, unless all candidates failed.</p>
+<p>A peer fails when:</p>
+<ul>
+<li>Epoch sync: the request times out, or the proof is not usable.</li>
+<li>Header sync: the batch is below the expected rate after the timeout. A batch
+is complete when the header head reaches the end of the batch or the peer's
+advertised head.</li>
+<li>State sync: a sync block request times out.</li>
+<li>Block sync: a requested block does not arrive in time and is still on the
+canonical chain.</li>
+</ul>
+<h3 id="the-two-horizons"><a class="header" href="#the-two-horizons">The two horizons</a></h3>
+<pre><code>         ┌───────────────┐
+         │  Sync Needed  │
+         └────────┬──────┘
+                  │
+                  ▼
+          ┌──────────────┐
+          │  Need epoch  │
+          │    sync?     │
+          └───┬───────┬──┘
+              │       │
+         yes  │       │ no
+              ▼       │
+      ┌────────────┐  │
+      │ EpochSync  │  │
+      └──────┬─────┘  │
+             │        │
+             ▼        │
+      ┌────────────┐  │
+      │ HeaderSync │  │
+      └──────┬─────┘  │
+             │        │
+             ▼        │
+      ┌────────────┐  │
+      │ StateSync  │  │
+      └──────┬─────┘  │
+             │        │
+             ▼        ▼
+      ┌───────────────────┐
+      │     BlockSync     │
+      │  (+ header sync)  │
+      └─────────┬─────────┘
+                │
+                ▼
+       ┌─────────────────┐
+       │  NoSync (Done)  │
+       └─────────────────┘
+</code></pre>
+<p>The threshold is <code>epoch_sync_horizon_num_epochs</code> (default 2, configurable). This
+must not exceed <code>gc_num_epochs_to_keep</code> (minimum 3, default 5) — otherwise a
+near-horizon node could need blocks that peers have already garbage collected.</p>
+<p>The decision is based on the node's block head (last fully processed block),
+not header head. Archival nodes always take the near-horizon path regardless of
+how far behind they are — they need the full block history and cannot use epoch
+sync. This means an archival node that falls far behind will do header + block
+sync over the entire gap, which can be slow.</p>
+<p>The entry decision is made once when sync starts. A stale sync hash (Step 3)
+and an epoch sync proof inside the horizon (&quot;Stale node handling&quot;) change it.</p>
+<h3 id="far-horizon-full-pipeline"><a class="header" href="#far-horizon-full-pipeline">Far horizon: full pipeline</a></h3>
+<p>When the node is too far behind for block-by-block sync, it follows the full
+pipeline:</p>
+<h4 id="step-1-epoch-sync"><a class="header" href="#step-1-epoch-sync">Step 1: epoch sync</a></h4>
+<p>Epoch sync is a lightweight mechanism that bootstraps a node to a recent epoch
+without downloading every block header in the chain. Instead of syncing headers
+one-by-one across potentially millions of blocks, the node downloads a single
+epoch sync proof that contains just enough information to verify the chain of
+block producers from genesis to a recent epoch.</p>
+<p>The proof is structured inductively: genesis epoch's block producers are known,
+and each subsequent epoch's producers are verified via <code>next_bp_hash</code> from the
+previous epoch's last final block. The proof contains one
+<code>EpochSyncProofEpochData</code> entry per epoch (block producers, last final block
+header, endorsements) plus extra data for the last two epochs.</p>
+<p>Nodes maintain the epoch sync proof incrementally — at the beginning of every
+epoch, the proof is extended by one epoch and stored in compressed form. When a
+peer requests a proof, the node returns the pre-computed proof directly without
+any on-the-fly derivation. The proof targets epoch T-2 (not T-1) because
+<code>transaction_validity_period</code> requires approximately two epochs worth of block
+headers for transaction validation. Proofs older than 3 epochs are rejected
+by the receiving node (this bound matches <code>MIN_GC_NUM_EPOCHS_TO_KEEP</code>).</p>
+<p>Archival nodes skip epoch sync entirely, since they need the full history.</p>
+<h4 id="step-2-header-sync"><a class="header" href="#step-2-header-sync">Step 2: header sync</a></h4>
+<p>After epoch sync, the node downloads block headers from the epoch sync boundary
+forward. This is needed to find a valid state sync hash for the current epoch.
+Headers are requested in batches of up to 512 at a time.</p>
+<p>Header sync continues until the header chain is close to the network tip
+(within ~50 blocks). Under spice it also continues until a final header records
+that the sync block's chunks are certified (its
+<code>prev_last_certified_block_epoch_id</code> reaches the sync block's epoch): the state
+sync header is proven against the block that certifies them, which has to be
+final in this node's header chain, and header sync stops once state sync starts.</p>
+<h4 id="step-3-state-sync"><a class="header" href="#step-3-state-sync">Step 3: state sync</a></h4>
+<p>After headers are synced, the node downloads the full state snapshot at a
+sync hash (near the beginning of the most recent epoch). For each shard the
+node tracks, it downloads state parts from peers and assembles the full state.</p>
+<p>Nodes learn about snapshot hosts through gossip. Each node that creates a state
+snapshot signs a <code>SnapshotHostInfo</code> and broadcasts it, and every node forwards
+each info it stores to all of its Tier 2 peers. The local cache has a fixed
+number of slots (<code>snapshot_hosts_cache_size</code>). A host keeps its slot while it
+keeps publishing, and a new host is admitted only into a free slot, so a peer
+cannot push known hosts out by flooding infos signed with fresh keys. Infos
+that get no slot are dropped before their signatures are checked and are not
+forwarded. The node's own info and the infos of validators' nodes, as listed in
+their <code>AccountData</code>, take reserved slots that don't count toward the limit. A
+validator's node is dropped once its <code>AccountData</code> stops listing it, so each
+validator holds at most one.</p>
+<p>Infos are kept only for epochs within one epoch of the latest block header. The
+client reports that header's epoch to the network once header sync has caught
+up, which happens before state sync starts, and again whenever it changes. Until
+the first report, infos for any epoch are accepted. When it arrives, infos
+outside the window are discarded, so an info claiming a far-future epoch cannot
+hold a slot indefinitely.</p>
+<p>While the node is more than an epoch behind on blocks, the network also takes
+the set of validators from the latest header rather than from the last
+processed block, so it recognizes the current validators during state sync.</p>
+<p>State header and part requests are sent to snapshot hosts over Tier 3. The
+requester opens a Tier 3 connection to the address the host advertises and
+sends its requests over it, and the host sends the acknowledgements and the
+state headers and parts back over the same connection. Concurrent requests to a
+host share one connection. A host accepts up to
+<code>network.max_inbound_tier3_connections</code> (64 by default) connections from
+requesters at a time. A quarter of them is reserved for requesters that prove
+in their handshake that they own the account key of a validator, and other
+requesters can take only the rest
+(<code>network.inbound_tier3_connections_reserved_for_validators</code> changes the
+number).</p>
+<p>Requests to hosts whose advertisement carries no address, such as hosts on
+older releases, are routed over Tier 2 along with the requester's own public
+address. A node routes its requests to all hosts this way if
+<code>network.experimental.direct_state_requests_disabled</code> is set. The hosts return
+acknowledgements over Tier 2, then connect back to the requester over Tier 3 to
+send the state headers and parts. State response payloads are accepted only on
+Tier 3 connections.</p>
+<p>A host admits up to <code>state_requests_per_throttle_period</code> (30 by default) times
+<code>state_request_server_threads</code> (4 by default) state requests per
+<code>state_request_throttle_period</code> (30 seconds by default). All the threads share
+one window. The host acknowledges the requests over the limit as busy and
+doesn't serve them.</p>
+<p>A node puts its own public address into the state requests it routes, so that
+hosts can connect back to it, and into its snapshot advertisements, described
+below. It is <code>network.experimental.tier3_public_addr</code> if configured. Otherwise
+the node learns it from its Tier 2 peers, each of which reports the IP at which
+it sees the node. Reports of non-public IPs are ignored, and so are reports of
+IPs in the other address family than the listen address, unless the node listens
+on <code>[::]</code>, which accepts both. The node uses its listen port and the IP reported
+from the most network groups of peers (/16 for IPv4, /32 for IPv6). Reports stop
+counting when their peer disconnects. With
+<code>network.allow_private_ip_in_public_addrs</code>, meant for local test networks,
+private IPs are accepted.</p>
+<p>Snapshot host advertisements are versioned, and version 2 adds the host's own
+listening address: its public address as observed by its peers, or
+<code>tier3_public_addr</code> if configured. The host signs the address together with the
+snapshot fields, so relays cannot alter it. A host advertises each snapshot
+once, so its address stays fixed until its next snapshot. A host that does not
+know its address yet when it creates a snapshot does not advertise that
+snapshot. Version 2 advertisements keep a legacy signature over the snapshot
+fields alone, which is the only one older nodes verify. Older nodes relay them
+as version 1, without the address, and a version 2 copy replaces a version 1
+copy of the same snapshot. Until every node accepts advertisements without the
+legacy signature, nodes drop them instead of relaying.</p>
+<p>State sync creates a gap in the chain data on this node — blocks between the
+epoch sync boundary and the sync point are not processed. This is fine for
+non-archival nodes, as that data would be garbage collected after a few epochs
+anyway.</p>
+<p>When state sync completes, the node deletes indexed block and chunk data below
+the new storage tails in the same database transaction that advances those
+tails. The garbage collection loops start at the tails, so skipped heights have
+to be collected before the tails advance past them; afterwards nothing would
+ever visit them again.</p>
+<p>This step never runs on archival nodes — they need the complete history and
+cannot have gaps.</p>
+<p>State sync also downloads the sync hash block, its previous block, and extra
+blocks for incoming receipts. The node validates each block before it saves it.
+If the block hash or signature is invalid, the node bans the peer that sent it.</p>
+<p>State parts are limited in size and entry count. The chunk headers in the state
+header must be at the requested shard's index in their block. Receipt proofs in
+the state header must have a <code>from_shard_id</code> whose shard index matches their
+merkle path index.</p>
+<p>If the network moves past the sync hash's epoch, peers no longer serve its state
+parts. When the verified highest height is above
+<code>sync_hash_height + epoch_length + STALE_SYNC_HASH_THRESHOLD</code> (100), state sync
+stops and the node returns to epoch sync.</p>
+<h5 id="state-sync-under-spice"><a class="header" href="#state-sync-under-spice">State sync under spice</a></h5>
+<p>Spice picks a different sync point and a different state to sync to.</p>
+<p>The sync hash is the epoch's <strong>first</strong> block, recorded once that block is
+final. Without spice the node waits for two new chunks in every shard, because
+a chunk that is missing leaves that shard's state trailing the previous epoch.
+Spice blocks can miss chunks too, but the chunk executor applies every shard at
+every block and treats a missing chunk as an empty one: no transactions,
+incoming receipts still processed. Every shard advances at every height, and
+every (block, shard) gets an execution result that a later block certifies, so
+the epoch's first block is already a well-defined anchor for all of them.</p>
+<p>The state synced is the state that block's chunk <em>left behind</em>, not the state
+before it. A spice chunk executes after the block that carries it, so its
+post-execution state root reaches the chain only through the
+<code>ChunkExecutionResult</code> a later block certifies, committing it in the
+<code>chunk_execution_root</code> field of its own header. State sync therefore serves a
+<code>V3</code> header carrying that execution result and a merkle path from its leaf,
+which holds the chunk id and the hash of the whole result, to the certifying
+block's <code>chunk_execution_root</code>. The syncing node already holds that block's
+header from header sync and accepts the result only if the block is final and
+descends from the sync block. <code>ShardStateSyncResponseHeaderV3</code> describes the
+fields.</p>
+<p>Because the state is the post-state, nothing is applied after the download:
+finalization records the certified <code>ChunkExtra</code> for the sync block — which is
+what the chunk executor reads to carry on from the next block — moves the flat
+head to the sync block, and sets the spice execution heads to it.</p>
+<p>The snapshot that serves all this is taken by the chunk executor once the
+epoch's first block is final, before it moves the flat head past that block,
+and is keyed by that block rather than by an earlier one. It is announced to
+the network only once the block's chunks are certified, since before that no
+peer could prove the roots it serves.</p>
+<h4 id="step-4-block-sync"><a class="header" href="#step-4-block-sync">Step 4: block sync</a></h4>
+<p>The final step downloads and applies blocks from the sync point to the network
+tip. Header sync runs alongside block sync on every tick. Block sync requests
+up to 10 blocks at a time.</p>
+<p>After each block is received, the node executes the standard block processing
+path (see section below). When the node's head reaches the highest known
+height, sync is complete.</p>
+<h3 id="near-horizon-block-sync"><a class="header" href="#near-horizon-block-sync">Near horizon: block sync</a></h3>
+<p>When the node is close enough to the network tip, it enters the block sync
+phase directly — the same final step as the far-horizon pipeline above. Header
+sync and block sync run together on every tick, and the node has recent enough
+state to apply blocks as they arrive. No epoch sync or state sync is needed.</p>
+<h3 id="stale-node-handling"><a class="header" href="#stale-node-handling">Stale node handling</a></h3>
+<p>A &quot;stale node&quot; is a non-genesis node that was running but fell far enough
+behind to need epoch sync (e.g., it was offline for days). Such a node has
+stale data in its DB that is incompatible with the epoch sync bootstrapping
+process.</p>
+<p>The node handles this by:</p>
+<ol>
+<li>Downloading and validating the epoch sync proof</li>
+<li>Checking that the proof shows the head beyond the horizon
+(<code>EpochSync::proof_shows_head_beyond_horizon</code>). If not, the node keeps its
+store and continues with block sync.</li>
+<li>Writing a <code>.EPOCH_SYNC_DATA_RESET</code> marker file</li>
+<li>Shutting down actors and re-executing the process (via <code>exec</code> on Unix;
+on non-Unix platforms, the operator must restart manually)</li>
+<li>On the new startup, the marker is detected, the data directory is wiped,
+and the node starts fresh on the far-horizon path from genesis</li>
+</ol>
+<h3 id="restart-recovery"><a class="header" href="#restart-recovery">Restart recovery</a></h3>
+<p>If a node crashes mid-sync (e.g., during state sync on the far-horizon path),
+the handler detects the situation on restart. If an epoch sync proof exists on
+disk and the node's head is still at genesis, the handler checks whether the
+header head is within the epoch sync horizon: if so, it re-enters at header
+sync (headers are already downloaded); if not, it redoes epoch sync with a
+fresh proof. Previously downloaded state parts are preserved in the DB, so
+the node does not re-download parts that were already saved before the crash.</p>
+<p>Applied state parts are tracked in <code>DBCol::StatePartsApplied</code>. On restart,
+state sync keeps them only while the flat storage status for the shard is not
+yet <code>Ready</code>. A <code>Ready</code> status means an earlier sync applied every part and
+finalized the shard, which modifies the trie on top of the parts, so the node
+clears flat storage and applies every part again.</p>
+<h2 id="side-topic-how-blocks-are-added-to-the-chain"><a class="header" href="#side-topic-how-blocks-are-added-to-the-chain">Side topic: how blocks are added to the chain?</a></h2>
+<p>A node can receive a Block in two ways:</p>
+<ul>
+<li>Either by broadcasting — when a new block is produced, its contents are
+broadcasted within the network by the nodes</li>
+<li>Or by explicitly sending a BlockRequest to another peer and getting a Block
+in return.</li>
+</ul>
+<p>(In case of broadcasting, the node will automatically reject any Blocks that
+are more than 500 (<code>BLOCK_HORIZON</code>) blocks away from the current HEAD).</p>
+<p>When a given block is received, the node checks if it can be added to the
+current chain.</p>
+<p>If block's &quot;parent&quot; (<code>prev_block</code>) is not in the chain yet, the block gets
+added to the orphan list.</p>
+<p>If the parent is already in the chain, we can try to add the block as the head
+of the chain.</p>
+<p>Before adding the block, we want to download the chunks for the shards that we
+are tracking, so in many cases, we'll call <code>missing_chunks</code> functions that will
+try to go ahead and request those chunks.</p>
+<p><strong>Note:</strong> as an optimization, we're also sometimes trying to fetch chunks for
+the blocks that are in the orphan pool — but only if they are not more than 3
+(<code>NUM_ORPHAN_ANCESTORS_CHECK</code>) blocks away from our head.</p>
+<p>We also keep a separate job in client_actor that keeps retrying chunk fetching
+from other nodes if the original request fails.</p>
+<p>After all the chunks for a given block are received (we have a separate HashMap
+that checks how many chunks are missing for each block), we're ready to
+process the block and attach it to the chain.</p>
+<p>Afterwards, we look at other entries in the orphan pool to see if any of them
+are a direct descendant of the block that we just added, and if yes, we repeat
+the process.</p>
+<h2 id="catchup"><a class="header" href="#catchup">Catchup</a></h2>
+<h3 id="the-goal-of-catchup"><a class="header" href="#the-goal-of-catchup">The goal of catchup</a></h3>
+<p>Catchup is needed when not all nodes in the network track all shards and nodes
+can change the shard they are tracking during different epochs.</p>
+<p>For example, if a node tracks shard 0 at epoch T and tracks shard 1 at epoch T+1,
+it actually needs to have the state of shard 1 ready before the beginning of
+epoch T+1. We make sure this happens by making the node start downloading
+the state for shard 1 at the beginning of epoch T and applying blocks during
+epoch T to shard 1's state. Because downloading state can take time, the
+node may have already processed some blocks (for shard 0 at this epoch), so when
+the state finishes downloading, the node needs to &quot;catch up&quot; processing these
+blocks for shard 1.</p>
+<p>With dynamic resharding, shard assignments change across epochs, making catchup
+a regular part of normal operation.</p>
+<p>Image below: Example of the node, that tracked only shard 0 in epoch T-1, and
+will start tracking shard 0 &amp; 1 in epoch T+1.</p>
+<p>At the beginning of the epoch T, it will initiate the state download (green) and
+afterwards will try to 'catchup' the blocks (orange). After blocks are caught
+up, it will continue processing as normal.</p>
+<p><img src="https://user-images.githubusercontent.com/1711539/195892395-2e12808e-002b-4c04-9505-611288386dc8.png" alt="image" /></p>
+<h3 id="how-catchup-interacts-with-normal-block-processing"><a class="header" href="#how-catchup-interacts-with-normal-block-processing">How catchup interacts with normal block processing</a></h3>
+<p>The catchup process has two phases: downloading states for shards that we are
+going to care about in epoch T+1 and catching up blocks that have already been
+applied.</p>
+<p>When epoch T starts, the node will start downloading states of shards that it
+will track for epoch T+1, which it doesn't track already. Downloading happens in
+a different thread so <code>ClientActor</code> can still process new blocks. Before the
+shard states for epoch T+1 are ready, processing new blocks only applies chunks
+for the shards that the node is tracking in epoch T. When the shard states for
+epoch T+1 finish downloading, the catchup process needs to reprocess the
+blocks that have already been processed in epoch T to apply the chunks for the
+shards in epoch T+1. We assume that it will be faster than regular block
+processing, because blocks are not full and block production has its own delays,
+so catchup can finish within an epoch.</p>
+<p>In other words, there are three modes for applying chunks and two code paths,
+either through the normal <code>process_block</code> (blue) or through <code>catchup_blocks</code>
+(orange). The catch-up shards are the ones the node will track in the next
+epoch but tracks in neither this epoch nor the one before, so their state comes
+from state sync. When <code>process_block</code>, either the state of the catch-up shards
+is ready, corresponding to <code>IncludeCatchupShards</code>, and all shards the node is
+tracking in this, or will be tracking in the next, epoch will be applied, or it
+is not ready, corresponding to <code>ExcludeCatchupShards</code>, and all of them but the
+catch-up shards will be applied. When <code>catchup_blocks</code>, only the catch-up
+shards will be applied, corresponding to <code>OnlyCatchupShards</code>.</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>enum ApplyChunksMode {
+    IncludeCatchupShards,
+    ExcludeCatchupShards,
+    OnlyCatchupShards,
+}
+<span class="boring">}
+</span></code></pre></pre>
+<h3 id="how-catchup-works"><a class="header" href="#how-catchup-works">How catchup works</a></h3>
+<p>The catchup process is initiated by <code>process_block</code>, where we check if the block
+is caught up and if we need to download states. The logic works as follows:</p>
+<ul>
+<li>For the first block in an epoch T, we check if the previous block is caught
+up, which signifies if the state of the new epoch is ready. If the previous
+block is not caught up, the block will be orphaned and not processed for now
+because it is not ready to be processed yet. Ideally, this case should never
+happen, because the node will appear stalled until the blocks in the previous
+epoch are catching up.</li>
+<li>Otherwise, we start processing blocks for the new epoch T. For the first
+block, we always mark it as not caught up and will initiate the process
+for downloading states for shards that we are going to care about in epoch
+T+1. Info about downloading states is persisted in <code>DBCol::StateDlInfos</code>.</li>
+<li>For other blocks, we mark them as not caught up if the previous block is not
+caught up. This info is persisted in <code>DBCol::BlocksToCatchup</code> which stores
+mapping from previous block to vector of all child blocks to catch up.</li>
+<li>Chunks for already tracked shards will be applied during <code>process_block</code>, as
+we said before mentioning <code>ApplyChunksMode</code>.</li>
+<li>Once we downloaded state, we start catchup. It will take blocks from
+<code>DBCol::BlocksToCatchup</code> in breadth-first search order and apply chunks for
+shards which have to be tracked in the next epoch.</li>
+<li>When catchup doesn't see any more blocks to process, <code>DBCol::BlocksToCatchup</code>
+is cleared, which means that catchup process is finished.</li>
+</ul>
+<p>The catchup process is implemented through the function <code>Client::run_catchup</code>.
+<code>ClientActor</code> schedules a call to <code>run_catchup</code> every 100ms. However, the call
+can be delayed if ClientActor has a lot of messages in its actor queue.</p>
+<p>Every time <code>run_catchup</code> is called, it checks <code>DBCol::StateDlInfos</code> to see
+if there are any shard states that should be downloaded. If so, it
+initiates the syncing process for these shards. After the state is downloaded,
+<code>run_catchup</code> will start to apply blocks that need to be caught up.</p>
+<p>One thing to note is that <code>run_catchup</code> is located at <code>ClientActor</code>, but
+intensive work such as applying state parts and applying blocks is actually
+offloaded to <code>SyncJobsActor</code> in another thread, because we don't want
+<code>ClientActor</code> to be blocked by this. <code>run_catchup</code> is simply responsible for
+scheduling <code>SyncJobsActor</code> to do the intensive job. Note that <code>SyncJobsActor</code> is
+state-less, it doesn't have write access to the chain. It will return the changes
+that need to be made as part of the response to <code>ClientActor</code>, and <code>ClientActor</code>
+is responsible for applying these changes. This is to ensure only one thread
+(<code>ClientActor</code>) has write access to the chain state. However, this also adds a
+lot of limits, for example, <code>SyncJobsActor</code> can only be scheduled to apply one
+block at a time. Because <code>run_catchup</code> is only scheduled to run every 100ms, the
+speed of catching up blocks is limited to 100ms per block, even when blocks
+applying can be faster. Similar constraints happen to apply state parts.</p>
+<h3 id="improvements"><a class="header" href="#improvements">Improvements</a></h3>
+<p>There are three improvements we can make to the current code.</p>
+<p>First, currently we always initiate the state downloading process at the first
+block of an epoch, even when there are no new states to be downloaded for the
+new epoch. This is unnecessary.</p>
+<p>Second, even though <code>run_catchup</code> is scheduled to run every 100ms, the call can
+be delayed if ClientActor has messages in its actor queue. A better way to do
+this is to move the scheduling of <code>run_catchup</code> to <code>check_triggers</code>.</p>
+<p>Third, because of how <code>run_catchup</code> interacts with <code>SyncJobsActor</code>, <code>run_catchup</code>
+can catch up at most one block every 100 ms. This is because we don't want to
+write to <code>ChainStore</code> in multiple threads. However, the changes that catching up
+blocks make do not interfere with regular block processing and they can be
+processed at the same time. However, to restructure this, we will need to
+re-implement <code>ChainStore</code> to separate the parts that can be shared among threads
+and the part that can't.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../architecture/how/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+                            <a rel="next" href="../../architecture/how/gc.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../architecture/how/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+                    <a rel="next" href="../../architecture/how/gc.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+        <script type="text/javascript">
+            window.playground_copyable = true;
+        </script>
+        <script src="../../elasticlunr.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../../mark.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../../searcher.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../../clipboard.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../../highlight.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../../book.js" type="text/javascript" charset="utf-8"></script>
+
+        <!-- Custom JS scripts -->
+    </body>
+</html>
